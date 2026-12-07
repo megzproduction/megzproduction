@@ -11,21 +11,21 @@
   var fview=$('#view'),pf=$('#pf'),done=$('#done'),fs=$('#fs'),btn=$('#send'),fail=$('#fail'),sent=false,last=null,timer,MAX=10*1024*1024;
   var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20;
   var IMGS=[
-    "assets/img/projects/summer-ads/01.webp",
-    "assets/img/projects/summer-ads/02.webp",
-    "assets/img/projects/summer-ads/03.webp",
-    "assets/img/projects/summer-ads/04.webp",
-    "assets/img/projects/summer-ads/05.webp",
-    "assets/img/projects/summer-ads/06.webp",
-    "assets/img/projects/summer-ads/07.webp",
-    "assets/img/projects/summer-ads/08.webp",
-    "assets/img/projects/summer-ads/09.webp",
-    "assets/img/projects/summer-ads/10.webp",
-    "assets/img/projects/boxing-day-2025/01.webp",
-    "assets/img/projects/boxing-day-2025/02.webp",
-    "assets/img/projects/oronamin-c-visuals/01.webp",
-    "assets/img/projects/oronamin-c-visuals/02.webp",
-    "assets/img/projects/production/mr-eslam-radwan-ad.webp"
+    "img/projects/summer-ads/01.webp",
+    "img/projects/summer-ads/02.webp",
+    "img/projects/summer-ads/03.webp",
+    "img/projects/summer-ads/04.webp",
+    "img/projects/summer-ads/05.webp",
+    "img/projects/summer-ads/06.webp",
+    "img/projects/summer-ads/07.webp",
+    "img/projects/summer-ads/08.webp",
+    "img/projects/summer-ads/09.webp",
+    "img/projects/summer-ads/10.webp",
+    "img/projects/boxing-day-2025/01.webp",
+    "img/projects/boxing-day-2025/02.webp",
+    "img/projects/oronamin-c-visuals/01.webp",
+    "img/projects/oronamin-c-visuals/02.webp",
+    "img/projects/production/mr-eslam-radwan-ad.webp"
   ];
   /* Projects are listed newest first, same order as Behance. Add each new project at the TOP: the thumbnail shows the first 3 (left to right) and the buttons follow the same order. */
   var PROJ={
