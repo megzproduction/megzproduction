@@ -173,17 +173,24 @@
   /* Fast path: posts to the owner's Google Apps Script (see README). Resolves only when the script confirms it sent the email. */
   function sendViaScript(){
     fail.hidden=true;btn.disabled=true;btn.textContent='Sending…';
-    var fl=$('#brief').files[0],data={};
+    var fl=$('#brief').files[0],data={},tm;
     fields.forEach(function(el){if(el.type!=='file')data[el.name]=el.value.trim();});
     data._honey=pf.querySelector('[name="_honey"]').value;
-    var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},90000);
+    var ctl=new AbortController();tm=setTimeout(function(){ctl.abort();},90000);
     fileToBase64(fl).then(function(b64){
       data.file={name:fl.name,type:fl.type,data:b64};
       return fetch(FORM_ENDPOINT,{method:'POST',body:JSON.stringify(data),signal:ctl.signal});
-    }).then(function(r){return r.json();}).then(function(j){
-      clearTimeout(t);if(!j||!j.ok)throw new Error('rejected');showDone();
-    }).catch(function(){
-      clearTimeout(t);btn.disabled=false;btn.textContent='Send request';fail.hidden=false;
+    }).then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return r.text();
+    }).then(function(txt){
+      var j;try{j=JSON.parse(txt);}catch(x){throw new Error('the server did not answer with JSON: check that the script is deployed for "Anyone"');}
+      if(!j.ok)throw new Error('server: '+(j.error||'rejected'));
+      clearTimeout(tm);showDone();
+    }).catch(function(err){
+      clearTimeout(tm);btn.disabled=false;btn.textContent='Send request';
+      fail.textContent='Sorry, the request couldn’t be sent. Please email me directly at ahmedmagdy.visual@gmail.com ('+(err&&err.message?err.message:'unknown error')+')';
+      fail.hidden=false;
     });
   }
 
