@@ -1,35 +1,27 @@
 # MEGZ — Personal Portfolio (Ahmed Magdy)
 
-موقع ثابت (HTML / CSS / JS) جاهز للرفع على GitHub Pages.
+Static site (HTML / CSS / JS) for GitHub Pages.
 
-## هيكل الملفات
+## Structure (files sit at the root of the repo)
 ```
-index.html                 الصفحة الرئيسية
-assets/css/style.css       التصميم
-assets/js/main.js          الحركات والسلايدر وصفحات المشاريع والفورم
-assets/img/logo.png        اللوجو
-assets/img/favicon.png     أيقونة التبويب
-assets/img/projects/...    صور المشاريع (فولدر لكل مشروع)
+index.html        main page
+css/style.css     styles
+js/main.js        animations, slider, project views, form, project data (PROJ, VIDS)
+img/              logo, favicon, and project images (one folder per project)
+CNAME             custom domain (created by GitHub, keep it)
+.nojekyll         tells GitHub Pages not to process the files
 ```
 
-## الرفع على GitHub Pages
-1. أنشئ Repository جديد على GitHub (Public).
-2. ارفع **محتويات** فولدر `megz-site` (مش الفولدر نفسه) بحيث يبقى `index.html` في أول الـ repo.
-3. من **Settings ← Pages** اختار **Deploy from a branch**، الـ Branch: `main`، والفولدر: `/ (root)`، واضغط Save.
-4. بعد دقيقة أو اتنين الموقع يظهر على `https://USERNAME.github.io/REPO/`.
+## Notes
+- Form: sends to the owner's email through FormSubmit. The first submission triggers an activation email: click its link, then test again.
+- New project: add it at the TOP of `PROJ` (or `VIDS`) in `js/main.js`, newest first, and upload its images into `img/projects/<project-name>/`.
 
-## ربط الدومين (من Hostinger)
-1. في **Settings ← Pages ← Custom domain** اكتب الدومين واضغط Save (سجّل الدومين في GitHub **قبل** ما تضبط الـ DNS).
-2. من DNS في Hostinger:
-   - أربع سجلات **A** لـ `@` بالقيم: `185.199.108.153` و `185.199.109.153` و `185.199.110.153` و `185.199.111.153`
-   - سجل **CNAME** لـ `www` يشاور على `USERNAME.github.io` (من غير اسم الـ repo)
-   - امسح أي سجلات A أو CNAME قديمة متعارضة.
-3. استنى لحد 24 ساعة، وبعدها فعّل **Enforce HTTPS**.
+## Form: fast delivery with Google Apps Script (recommended)
+1. Go to script.google.com (signed in as ahmedmagdy.visual@gmail.com) and create a New project.
+2. Replace the code with the contents of `form-backend.gs`, then Save.
+3. Deploy > New deployment > type: Web app. Execute as: Me. Who has access: Anyone. Deploy, and allow the permissions (Gmail + Drive).
+4. Copy the Web app URL and paste it in `js/main.js` as `var FORM_ENDPOINT='...';` then upload `main.js` to the repo.
+5. Test the form. The success message only appears after the email was really sent. Briefs are also saved in a Drive folder called "MEGZ Project Briefs".
+If you edit the script later, use Deploy > Manage deployments > Edit > New version.
 
-## فورم Start a project
-- بيبعت لإيميلك عن طريق خدمة FormSubmit (مجانية).
-- أول إرسال بيوصلك إيميل تفعيل من FormSubmit: اضغط على اللينك اللي فيه، وبعدها جرّب إرسال تاني وتأكد إن الإيميل والمرفق وصلوا.
-- الحد الأقصى للمرفقات 10 ميجا.
-
-## إضافة مشروع جديد
-المشاريع معرّفة في أول `assets/js/main.js` (`PROJ` للصور و`VIDS` للفيديوهات). المشاريع بتترتب من الأحدث للأقدم: أضف الجديد في **أول** القايمة.
+While `FORM_ENDPOINT` is empty the form falls back to FormSubmit (slower, needs email activation).

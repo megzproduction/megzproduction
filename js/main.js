@@ -7,6 +7,9 @@
   var sel=$('#country');
   'Afghanistan,Albania,Algeria,Andorra,Angola,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Chad,Chile,China,Colombia,Comoros,Congo,Costa Rica,Croatia,Cuba,Cyprus,Czechia,Denmark,Djibouti,Dominican Republic,Ecuador,Egypt,El Salvador,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Guatemala,Guinea,Guyana,Haiti,Honduras,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Italy,Ivory Coast,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kosovo,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Lithuania,Luxembourg,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Mauritania,Mauritius,Mexico,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Macedonia,Norway,Oman,Pakistan,Palestine,Panama,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saudi Arabia,Senegal,Serbia,Singapore,Slovakia,Slovenia,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Togo,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe'.split(',').forEach(function(c){var o=d.createElement('option');o.value=o.textContent=c;sel.appendChild(o);});
 
+  /* Paste the Google Apps Script web-app URL here (see README). While empty, the form uses FormSubmit instead. */
+  var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbyRGcQjLx5lOwMQDiqrc5Dbg3um_ewENgmOIjnHRy2u5BS_oyePPl-gKFDum8F8yH10/exec';
+
   /* project form view */
   var fview=$('#view'),pf=$('#pf'),done=$('#done'),fs=$('#fs'),btn=$('#send'),fail=$('#fail'),sent=false,last=null,timer,MAX=10*1024*1024;
   var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20;
@@ -152,13 +155,37 @@
     var bad=null;
     fields.forEach(function(el){if(!check(el)&&!bad)bad=el;});
     if(bad){e.preventDefault();bad.focus();return;}
+    if(FORM_ENDPOINT){e.preventDefault();sendViaScript();return;}
     sent=true;fail.hidden=true;btn.disabled=true;btn.textContent='Sending…';
     timer=setTimeout(function(){sent=false;btn.disabled=false;btn.textContent='Send request';fail.hidden=false;},60000);
   });
   fs.addEventListener('load',function(){
-    if(!sent)return;clearTimeout(timer);sent=false;
-    pf.hidden=true;done.hidden=false;fview.scrollTop=0;
+    if(!sent)return;clearTimeout(timer);sent=false;showDone();
   });
+  function showDone(){pf.hidden=true;done.hidden=false;fview.scrollTop=0;}
+  function fileToBase64(f){
+    return new Promise(function(res,rej){
+      var r=new FileReader();
+      r.onload=function(){res(String(r.result).split(',')[1]);};
+      r.onerror=rej;r.readAsDataURL(f);
+    });
+  }
+  /* Fast path: posts to the owner's Google Apps Script (see README). Resolves only when the script confirms it sent the email. */
+  function sendViaScript(){
+    fail.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    var fl=$('#brief').files[0],data={};
+    fields.forEach(function(el){if(el.type!=='file')data[el.name]=el.value.trim();});
+    data._honey=pf.querySelector('[name="_honey"]').value;
+    var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},90000);
+    fileToBase64(fl).then(function(b64){
+      data.file={name:fl.name,type:fl.type,data:b64};
+      return fetch(FORM_ENDPOINT,{method:'POST',body:JSON.stringify(data),signal:ctl.signal});
+    }).then(function(r){return r.json();}).then(function(j){
+      clearTimeout(t);if(!j||!j.ok)throw new Error('rejected');showDone();
+    }).catch(function(){
+      clearTimeout(t);btn.disabled=false;btn.textContent='Send request';fail.hidden=false;
+    });
+  }
 
   /* work slider */
   var tabs=[].slice.call(d.querySelectorAll('.tab')),sl=[].slice.call(d.querySelectorAll('.slide')),
@@ -253,7 +280,7 @@
   if(reduce)return;
 
   /* scroll-linked motion */
-  var bar=$('#bar'),nav=$('nav'),hero=$('.hero'),heroWrap=$('.hero-wrap'),copy=$('.hero-copy'),tags=$('.hero-tags'),
+  var bar=$('#bar'),nav=$('nav'),hero=$('.hero'),copy=$('.hero-copy'),tags=$('.hero-tags'),
       about=$('.about p'),track=$('.track'),last=0,navT=0,ticking=false;
   function clamp(v){return Math.max(0,Math.min(1,v));}
   function onScroll(){
@@ -261,7 +288,6 @@
     bar.style.transform='scaleX('+(max>0?y/max:0)+')';
 
     if(y<vh*1.3){
-      heroWrap.style.transform='translate3d(0,'+(y*.22)+'px,0)';
       hero.style.setProperty('--z',1+(y/vh)*.12);
       var o=1-clamp(y/(vh*.45));
       copy.style.opacity=o;copy.style.transform='translate3d(0,'+(-y*.18)+'px,0)';
@@ -276,7 +302,7 @@
       navT=setTimeout(function(){nav.classList.remove('hide');},280);
     }
 
-    var r=about.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(vh*.3+r.height*.6)),n=Math.round(t*words.length);
+    var r=about.getBoundingClientRect(),t=clamp((vh*.9-r.top)/(vh*.25+r.height*.5)),n=Math.round(t*words.length);
     for(var i=0;i<words.length;i++)words[i].classList.toggle('on',i<n);
     ticking=false;
   }
