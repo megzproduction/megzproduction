@@ -119,18 +119,21 @@
     if(v===pview)setTimeout(armGrid,450);
   }
   /* Every view is a history entry, so the phone's back swipe (or the browser's back button) closes the top view instead of leaving the site. */
-  function closeTo(n){
+  var ownBack=false,coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  function closeTo(n,anim){
     if(stack.length<=n)return;
-    var closing=stack.splice(n),top=closing.pop();
-    closing.forEach(function(v){v.classList.add('nt');v.classList.remove('open');});
+    var closing=stack.splice(n),top=closing.pop(),instant=closing.slice();
+    /* A back swipe on a phone already plays the browser's own transition, so close instantly then (no second animation). */
+    if(!anim)instant.push(top);
+    instant.forEach(function(v){v.classList.add('nt');v.classList.remove('open');});
     if(top===vview||closing.indexOf(vview)>-1)resetVideos();
     top.classList.remove('open');
     if(!stack.length){root.classList.remove('lock');if(last&&last.focus)last.focus({preventScroll:true});}
-    setTimeout(function(){closing.forEach(function(v){v.classList.remove('nt');});},80);
+    setTimeout(function(){instant.forEach(function(v){v.classList.remove('nt');});},80);
   }
-  function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1);else history.back();}
-  function closeAll(){if(!stack.length)return;if(noHist)closeTo(0);else history.go(-stack.length);}
-  window.addEventListener('popstate',function(e){closeTo((e.state&&e.state.d)||0);});
+  function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1,true);else{ownBack=true;history.back();}}
+  function closeAll(){if(!stack.length)return;if(noHist)closeTo(0,true);else{ownBack=true;history.go(-stack.length);}}
+  window.addEventListener('popstate',function(e){var anim=ownBack||!coarse;ownBack=false;closeTo((e.state&&e.state.d)||0,anim);});
   [].forEach.call(d.querySelectorAll('a[href="#start"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openV(fview);});});
   [].forEach.call(d.querySelectorAll('a[data-project]'),function(a){a.addEventListener('click',function(e){e.preventDefault();buildProject(a.getAttribute('data-project'));openV(pview);});});
   [].forEach.call(d.querySelectorAll('.back'),function(b){b.addEventListener('click',goBack);});
