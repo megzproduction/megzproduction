@@ -222,9 +222,9 @@ html:not(.js) .i,html:not(.js) .pill{transform:none;opacity:1}
   .menu li:nth-child(n+2):nth-child(-n+4){display:none}
   :root{--hero-img:url("../img/hero-m.webp")}
   .hero::before{background-position:50% 40%}
-  .hero-info{top:15vh;flex-direction:column;gap:20px}
-  .hero-copy{max-width:270px}
-  .hero-tags{text-align:left;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .hero-info{position:static}
+  .hero-copy{position:absolute;z-index:3;top:15vh;left:24px;right:24px;max-width:270px}
+  .hero-tags{position:absolute;z-index:3;left:24px;right:24px;bottom:max(28px,4vh);text-align:left;display:flex;flex-wrap:wrap;gap:6px 16px}
   .about,.cols{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){

@@ -8,11 +8,11 @@
   'Afghanistan,Albania,Algeria,Andorra,Angola,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Chad,Chile,China,Colombia,Comoros,Congo,Costa Rica,Croatia,Cuba,Cyprus,Czechia,Denmark,Djibouti,Dominican Republic,Ecuador,Egypt,El Salvador,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Guatemala,Guinea,Guyana,Haiti,Honduras,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Italy,Ivory Coast,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kosovo,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Lithuania,Luxembourg,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Mauritania,Mauritius,Mexico,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Macedonia,Norway,Oman,Pakistan,Palestine,Panama,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saudi Arabia,Senegal,Serbia,Singapore,Slovakia,Slovenia,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Togo,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe'.split(',').forEach(function(c){var o=d.createElement('option');o.value=o.textContent=c;sel.appendChild(o);});
 
   /* Paste the Google Apps Script web-app URL here (see README). While empty, the form uses FormSubmit instead. */
-  var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbzZKAW1_9ExFZDrBUdlkNliqyYbqGW74FIbCG04eBDXbAqkfrB0ejyjhQK9LWRtExQI/exec';
+  var FORM_ENDPOINT='';
 
   /* project form view */
-  var fview=$('#view'),pf=$('#pf'),done=$('#done'),fs=$('#fs'),btn=$('#send'),fail=$('#fail'),sent=false,last=null,timer,MAX=10*1024*1024;
-  var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20;
+  var fview=$('#view'),pf=$('#pf'),done=$('#done'),btn=$('#send'),fail=$('#fail'),last=null,MAX=10*1024*1024;
+  var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20,noHist=false;
   var IMGS=[
     "img/projects/summer-ads/01.webp",
     "img/projects/summer-ads/02.webp",
@@ -109,32 +109,33 @@
     var prev=stack[stack.length-1]||null;
     if(!prev)last=d.activeElement;
     if(prev===vview)resetVideos();
+    if(v===fview&&!done.hidden)resetForm();
     var bk=v.querySelector('.back');
     if(bk)bk.textContent=!prev?'← Back to home':(v===pview&&prev===oview?'← Back to projects':'← Back');
     v.classList.remove('nt');v.style.zIndex=++z;v.scrollTop=0;v.classList.add('open');
     root.classList.add('lock');stack.push(v);
+    try{history.pushState({d:stack.length},'');}catch(x){noHist=true;}
     setTimeout(function(){if(stack[stack.length-1]===v&&bk)bk.focus({preventScroll:true});},750);
     if(v===pview)setTimeout(armGrid,450);
   }
-  function closeTop(){
-    var v=stack.pop();if(!v)return;
-    if(v===vview)resetVideos();
-    v.classList.remove('open');
+  /* Every view is a history entry, so the phone's back swipe (or the browser's back button) closes the top view instead of leaving the site. */
+  function closeTo(n){
+    if(stack.length<=n)return;
+    var closing=stack.splice(n),top=closing.pop();
+    closing.forEach(function(v){v.classList.add('nt');v.classList.remove('open');});
+    if(top===vview||closing.indexOf(vview)>-1)resetVideos();
+    top.classList.remove('open');
     if(!stack.length){root.classList.remove('lock');if(last&&last.focus)last.focus({preventScroll:true});}
+    setTimeout(function(){closing.forEach(function(v){v.classList.remove('nt');});},80);
   }
-  function closeAll(){
-    if(!stack.length)return;
-    var top=stack.pop(),rest=stack.slice();stack=[];
-    rest.forEach(function(v){v.classList.add('nt');v.classList.remove('open');});
-    resetVideos();top.classList.remove('open');root.classList.remove('lock');
-    setTimeout(function(){rest.forEach(function(v){v.classList.remove('nt');});},80);
-    if(last&&last.focus)last.focus({preventScroll:true});
-  }
+  function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1);else history.back();}
+  function closeAll(){if(!stack.length)return;if(noHist)closeTo(0);else history.go(-stack.length);}
+  window.addEventListener('popstate',function(e){closeTo((e.state&&e.state.d)||0);});
   [].forEach.call(d.querySelectorAll('a[href="#start"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openV(fview);});});
   [].forEach.call(d.querySelectorAll('a[data-project]'),function(a){a.addEventListener('click',function(e){e.preventDefault();buildProject(a.getAttribute('data-project'));openV(pview);});});
-  [].forEach.call(d.querySelectorAll('.back'),function(b){b.addEventListener('click',closeTop);});
+  [].forEach.call(d.querySelectorAll('.back'),function(b){b.addEventListener('click',goBack);});
   $('#back2').addEventListener('click',closeAll);
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&stack.length)closeTop();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&stack.length)goBack();});
 
   function check(el){
     var f=el.closest('.f'),m=f.querySelector('.msg'),v=el.value.trim(),t='';
@@ -155,13 +156,16 @@
     var bad=null;
     fields.forEach(function(el){if(!check(el)&&!bad)bad=el;});
     if(bad){e.preventDefault();bad.focus();return;}
-    if(FORM_ENDPOINT){e.preventDefault();sendViaScript();return;}
-    sent=true;fail.hidden=true;btn.disabled=true;btn.textContent='Sending…';
-    timer=setTimeout(function(){sent=false;btn.disabled=false;btn.textContent='Send request';fail.hidden=false;},60000);
+    e.preventDefault();
+    if(FORM_ENDPOINT){sendViaScript();return;}
+    /* TODO: no backend is connected yet, so this only shows the thank-you message and nothing is delivered. */
+    showDone();
   });
-  fs.addEventListener('load',function(){
-    if(!sent)return;clearTimeout(timer);sent=false;showDone();
-  });
+  function resetForm(){
+    pf.reset();$('#dt').textContent='Choose a file to attach';btn.disabled=false;btn.textContent='Send request';
+    fail.hidden=true;pf.hidden=false;done.hidden=true;
+    [].forEach.call(pf.querySelectorAll('.f.err'),function(f){f.classList.remove('err');});
+  }
   function showDone(){pf.hidden=true;done.hidden=false;fview.scrollTop=0;}
   function fileToBase64(f){
     return new Promise(function(res,rej){
