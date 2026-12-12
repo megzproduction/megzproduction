@@ -178,6 +178,8 @@ html.lock,html.lock body{overflow:hidden}
 .back:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .vl h2{font-size:clamp(38px,5vw,76px);margin-bottom:22px}
 .vl p{font-size:16px;font-weight:500;max-width:22em}
+.wa{display:inline-flex;align-items:center;gap:8px}
+.wai{width:16px;height:16px;fill:currentColor;flex:none}
 .vfoot{font-size:15px;font-weight:500;display:grid;gap:4px}
 .vr{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
 .vr form,.done{max-width:640px;width:100%}

@@ -12,7 +12,7 @@
 
   /* project form view */
   var fview=$('#view'),pf=$('#pf'),done=$('#done'),btn=$('#send'),fail=$('#fail'),last=null,MAX=10*1024*1024;
-  var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20,noHist=false;
+  var pview=$('#pview'),oview=$('#oview'),pgrid=$('#pgrid'),stack=[],z=20,noHist=false,quietUntil=0;
   var IMGS=[
     "img/projects/summer-ads/01.webp",
     "img/projects/summer-ads/02.webp",
@@ -113,27 +113,27 @@
     var bk=v.querySelector('.back');
     if(bk)bk.textContent=!prev?'← Back to home':(v===pview&&prev===oview?'← Back to projects':'← Back');
     v.classList.remove('nt');v.style.zIndex=++z;v.scrollTop=0;v.classList.add('open');
-    root.classList.add('lock');stack.push(v);
+    root.classList.add('lock');stack.push(v);quietUntil=performance.now()+1000;
     try{history.pushState({d:stack.length},'');}catch(x){noHist=true;}
     setTimeout(function(){if(stack[stack.length-1]===v&&bk)bk.focus({preventScroll:true});},750);
     if(v===pview)setTimeout(armGrid,450);
   }
+  try{history.scrollRestoration='manual';}catch(x){}
   /* Every view is a history entry, so the phone's back swipe (or the browser's back button) closes the top view instead of leaving the site. */
-  var ownBack=false,coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
   function closeTo(n,anim){
     if(stack.length<=n)return;
     var closing=stack.splice(n),top=closing.pop(),instant=closing.slice();
-    /* A back swipe on a phone already plays the browser's own transition, so close instantly then (no second animation). */
     if(!anim)instant.push(top);
+    quietUntil=performance.now()+1000;
     instant.forEach(function(v){v.classList.add('nt');v.classList.remove('open');});
     if(top===vview||closing.indexOf(vview)>-1)resetVideos();
     top.classList.remove('open');
     if(!stack.length){root.classList.remove('lock');if(last&&last.focus)last.focus({preventScroll:true});}
     setTimeout(function(){instant.forEach(function(v){v.classList.remove('nt');});},80);
   }
-  function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1,true);else{ownBack=true;history.back();}}
-  function closeAll(){if(!stack.length)return;if(noHist)closeTo(0,true);else{ownBack=true;history.go(-stack.length);}}
-  window.addEventListener('popstate',function(e){var anim=ownBack||!coarse;ownBack=false;closeTo((e.state&&e.state.d)||0,anim);});
+  function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1,true);else history.back();}
+  function closeAll(){if(!stack.length)return;if(noHist)closeTo(0,true);else history.go(-stack.length);}
+  window.addEventListener('popstate',function(e){closeTo((e.state&&e.state.d)||0,true);});
   [].forEach.call(d.querySelectorAll('a[href="#start"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openV(fview);});});
   [].forEach.call(d.querySelectorAll('a[data-project]'),function(a){a.addEventListener('click',function(e){e.preventDefault();buildProject(a.getAttribute('data-project'));openV(pview);});});
   [].forEach.call(d.querySelectorAll('.back'),function(b){b.addEventListener('click',goBack);});
@@ -311,7 +311,7 @@
     nav.classList.toggle('solid',y>vh*.85);
     var dy=y-last;last=y;
     if(y<80){clearTimeout(navT);nav.classList.remove('hide');}
-    else if(Math.abs(dy)>1){
+    else if(Math.abs(dy)>1&&!stack.length&&performance.now()>quietUntil){
       nav.classList.add('hide');clearTimeout(navT);
       navT=setTimeout(function(){nav.classList.remove('hide');},280);
     }
