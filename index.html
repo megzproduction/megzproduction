@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("megz-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,13 +24,13 @@
   <nav aria-label="Main">
     <div class="wrap">
       <a class="logo" href="#home" aria-label="MEGZ, back to top"><img data-logo alt="MEGZ" src="img/logo.png"></a>
-      <ul class="menu">
+      <div class="navr"><ul class="menu">
         <li><a class="on" href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Services</a></li>
         <li><a href="#work">Work</a></li>
         <li><a class="btn" href="#contact">Contact</a></li>
-      </ul>
+      </ul><button class="lang" id="lang" type="button" aria-label="التبديل إلى العربية">عربي</button></div>
     </div>
   </nav>
   <div class="hero-info">
@@ -71,9 +72,9 @@
         <div class="mos" id="mos2"></div>
         <span class="play" aria-hidden="true"><span><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#231f20"/></svg></span></span>
       </article>
-      <article class="slide s3">
-        <div class="stext"><h3>Printing &amp; Packaging</h3><p>Print and packaging that look as good in the hand as on screen.</p><ul class="tags"><li>Packaging</li><li>Labels</li><li>Brochures &amp; menus</li><li>Posters &amp; stationery</li></ul></div>
-        <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="600" fill="#efecea"/><circle cx="780" cy="300" r="250" fill="#e2ddd9"/><polygon points="720,130 880,205 720,280 560,205" fill="#ef4123"/><polygon points="560,205 720,280 720,470 560,395" fill="#231f20"/><polygon points="880,205 720,280 720,470 880,395" fill="#b8321a"/><rect x="590" y="310" width="100" height="14" rx="7" fill="#efecea"/><rect x="590" y="336" width="60" height="14" rx="7" fill="#ef4123"/><polygon points="930,360 990,388 930,416 870,388" fill="#ef4123"/><polygon points="870,388 930,416 930,500 870,472" fill="#231f20"/><polygon points="990,388 930,416 930,500 990,472" fill="#b8321a"/></svg>
+      <article class="slide s3" id="s3" role="button" tabindex="0" aria-label="Printing and Packaging: view projects">
+        <div class="mos" id="mos3"></div>
+        <span class="go" aria-hidden="true">↗</span>
       </article>
       </div>
     </div>
@@ -169,7 +170,7 @@
     <div class="ptop rv" style="--d:.35s"><img data-logo alt="MEGZ" src="img/logo.png"><button class="back" type="button">← Back to home</button></div>
     <header class="phead">
       <span class="label rv" style="--d:.45s">Work</span>
-      <h2 class="rv" style="--d:.5s">Social media<br>&amp; Ads</h2>
+      <h2 class="rv" id="ovh" style="--d:.5s">Social media<br>&amp; Ads</h2>
       <p class="rv" style="--d:.6s">Pick a project to see all of its designs.</p>
     </header>
     <div class="ogrid" id="ogrid"></div>
@@ -179,7 +180,7 @@
   <div class="pin">
     <div class="ptop rv" style="--d:.35s"><img data-logo alt="MEGZ" src="img/logo.png"><button class="back" type="button">← Back to home</button></div>
     <header class="phead">
-      <span class="label rv" style="--d:.45s">Social media &amp; Ads</span>
+      <span class="label rv" style="--d:.45s" id="pvl">Social media &amp; Ads</span>
       <h2 class="rv" id="pvh" style="--d:.5s">AL Morshedy<br>Summer Ads</h2>
       <p class="rv" id="pvp" style="--d:.6s">A summer campaign for Al Morshedy Marts: ten social media designs.</p>
     </header>

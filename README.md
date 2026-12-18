@@ -7,7 +7,8 @@ Static site (HTML / CSS / JS) for GitHub Pages.
 index.html        main page
 css/style.css     styles
 js/main.js        animations, slider, project views, form, project data (PROJ, VIDS)
-img/              logo, favicon, and project images (one folder per project)
+img/              logo, favicon, hero photos, and project images (one folder per project)
+fonts/            Zanjabeel (Arabic font)
 CNAME             custom domain (created by GitHub, keep it)
 .nojekyll         tells GitHub Pages not to process the files
 ```
@@ -25,3 +26,11 @@ CNAME             custom domain (created by GitHub, keep it)
 If you edit the script later, use Deploy > Manage deployments > Edit > New version.
 
 While `FORM_ENDPOINT` is empty the form falls back to FormSubmit (slower, needs email activation).
+
+## Language (EN / AR)
+The button in the header switches the whole site between English (left-to-right) and Arabic (right-to-left, Zanjabeel font). All Arabic texts live in the `AR` object at the top of `js/main.js`: when you add a project, add its Arabic name/description there too.
+
+## Projects and thumbnails
+- Each project has its own folder in `img/projects/<project-name>/`. The `thumb.webp` is only the cover (home slide + project list); it is not one of the project's pages.
+- Social media & Ads and Printing & Packaging projects go in `PROJ` (set `cat:'social'` or `cat:'print'`), newest first. Production videos go in `VIDS`.
+- Near-square designs (1:1, 4:5, 3:4) show two per row; wide or tall designs get a full row, automatically.
