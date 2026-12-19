@@ -35,7 +35,7 @@
  "Production": "الإنتاج",
  "Let’s make them remember you": "لنجعلهم يتذكرونك",
  "Start a project": "ابدأ مشروعك",
- "Graphic design and visual identity from Egypt.": "تصميم جرافيك وهوية بصرية من مصر.",
+ "Every pixel has a purpose.": "لكل بكسل غاية.",
  "WhatsApp": "واتساب",
  "Egypt": "مصر",
  "Follow": "تابعني",

@@ -73,6 +73,7 @@ footer .logo{margin-bottom:18px}footer .logo img{height:clamp(44px,6vw,72px)}
 footer h4{font-size:14px;font-weight:500;color:var(--orange);margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 footer ul a:hover{color:var(--orange)}
+.tagline{color:#b9b4b1;max-width:24em;font-size:15px}
 .legal{border-top:1px solid #3a3536;padding-top:22px;font-size:13px;color:#8a8582;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* WORK SLIDER */
@@ -273,3 +274,50 @@ html[lang="ar"] .menu a,html[lang="ar"] .hero-copy,html[lang="ar"] .hero-tags{fo
 /* keep the header on one line on small screens (also in Arabic) */
 .menu a{white-space:nowrap}
 @media(max-width:760px){.navr{gap:6px}.menu a{padding:7px 12px}.lang{padding:8px 12px}nav .wrap{gap:8px}}
+
+/* ---------- Arabic: one step smaller + weight hierarchy ---------- */
+html[lang="ar"] .menu a{font-size:calc(14px*.92)}
+html[lang="ar"] .hero-copy{font-size:calc(15px*.92)}
+html[lang="ar"] .hero-tags{font-size:calc(14px*.92)}
+html[lang="ar"] .label{font-size:calc(14px*.92)}
+html[lang="ar"] .about p{font-size:calc(clamp(22px,3.1vw,40px)*.92)}
+html[lang="ar"] .track span{font-size:calc(clamp(34px,6vw,84px)*.92)}
+html[lang="ar"] .head h2{font-size:calc(clamp(40px,7vw,96px)*.92)}
+html[lang="ar"] .head p{font-size:calc(15px*.92)}
+html[lang="ar"] .cta h2{font-size:calc(clamp(40px,8vw,120px)*.92)}
+html[lang="ar"] footer h4{font-size:calc(14px*.92)}
+html[lang="ar"] footer ul{font-size:calc(15px*.92)}
+html[lang="ar"] .legal{font-size:calc(13px*.92)}
+html[lang="ar"] .stext h3{font-size:calc(clamp(30px,4.4vw,60px)*.92)}
+html[lang="ar"] .stext p{font-size:calc(16px*.92)}
+html[lang="ar"] .tags li{font-size:calc(14px*.92)}
+html[lang="ar"] .tab{font-size:calc(clamp(12px,1.5vw,19px)*.92)}
+html[lang="ar"] .mos figcaption{font-size:calc(13px*.92)}
+html[lang="ar"] .vmeta h3{font-size:calc(clamp(20px,2.4vw,30px)*.92)}
+html[lang="ar"] .vlink{font-size:calc(14px*.92)}
+html[lang="ar"] .oc h3{font-size:calc(clamp(18px,2vw,24px)*.92)}
+html[lang="ar"] .oc small{font-size:calc(14px*.92)}
+html[lang="ar"] .vbtn{font-size:calc(14px*.92)}
+html[lang="ar"] .phead h2{font-size:calc(clamp(40px,7.5vw,104px)*.92)}
+html[lang="ar"] .phead p{font-size:calc(16px*.92)}
+html[lang="ar"] .pend h3{font-size:calc(clamp(30px,5vw,64px)*.92)}
+html[lang="ar"] .back{font-size:calc(14px*.92)}
+html[lang="ar"] .vl h2{font-size:calc(clamp(38px,5vw,76px)*.92)}
+html[lang="ar"] .vl p{font-size:calc(16px*.92)}
+html[lang="ar"] .vfoot{font-size:calc(15px*.92)}
+html[lang="ar"] .f label{font-size:calc(13px*.92)}
+html[lang="ar"] .f input,html[lang="ar"] .f select,html[lang="ar"] .f textarea{font-size:calc(16px*.92)}
+html[lang="ar"] .drop .dt{font-size:calc(16px*.92)}
+html[lang="ar"] .drop em{font-size:calc(13px*.92)}
+html[lang="ar"] .msg{font-size:calc(13px*.92)}
+html[lang="ar"] .note{font-size:calc(13px*.92)}
+html[lang="ar"] .done h2{font-size:calc(clamp(38px,5vw,72px)*.92)}
+html[lang="ar"] .done p{font-size:calc(17px*.92)}
+html[lang="ar"] .tagline{font-size:calc(15px*.92)}
+/* headings 900 > sub-headings 800 > interface 500 > body 400 */
+html[lang="ar"] h1,html[lang="ar"] h2{font-weight:900}
+html[lang="ar"] h3,html[lang="ar"] .tab,html[lang="ar"] footer h4,html[lang="ar"] .label,html[lang="ar"] .about p{font-weight:800}
+html[lang="ar"] .menu a,html[lang="ar"] .lang,html[lang="ar"] .back,html[lang="ar"] .vbtn,html[lang="ar"] .tags li,html[lang="ar"] .f label,html[lang="ar"] .vlink,html[lang="ar"] .mos figcaption,html[lang="ar"] .hero-copy,html[lang="ar"] .hero-tags,html[lang="ar"] .pill,html[lang="ar"] .pbtn,html[lang="ar"] .send{font-weight:500}
+html[lang="ar"] .head p,html[lang="ar"] .phead p,html[lang="ar"] .vl p,html[lang="ar"] .vfoot,html[lang="ar"] .done p,html[lang="ar"] .oc small,html[lang="ar"] footer ul,html[lang="ar"] .tagline,html[lang="ar"] .legal,html[lang="ar"] .drop em,html[lang="ar"] .drop .dt,html[lang="ar"] .note,html[lang="ar"] .msg,html[lang="ar"] .f input,html[lang="ar"] .f select,html[lang="ar"] .f textarea{font-weight:400}
+/* the moving words are not direction-sensitive: keep them left-to-right so they loop without gaps */
+.marq,.track{direction:ltr}
