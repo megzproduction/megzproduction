@@ -85,7 +85,25 @@
  "Outdoor designs for the Boxing Day Sale.": "تصاميم إعلانات خارجية (Outdoor) لحملة تخفيضات بوكسينج داي.",
  "Key visuals for Oronamin C Drink: the Japanese drink, now in Egypt.": "كي فيجوال لمشروب أورونامين سي: المشروب الياباني، الآن في مصر.",
  "Mr Eslam Radwan AD": "إعلان الأستاذ إسلام رضوان",
- "Printing":"الطباعة","& Packaging":"والتغليف","AL Morshedy Flyers":"المرشدي – فلايرز","Flyers":"فلايرز","Printed flyers for Al Morshedy Marts.":"فلايرز مطبوعة لمرشدي ماركتس.","Abu Hamdan Menu":"أبو حمدان – منيو","Abu Hamdan":"أبو حمدان","Menu":"منيو","Menu designs for Abou Hamdan Coffee.":"تصاميم منيو لقهوة أبو حمدان.","Like what you see?": "أعجبك ما رأيت؟",
+ "Printing":"الطباعة","& Packaging":"والتغليف","AL Morshedy Flyers":"المرشدي – فلايرز","Flyers":"فلايرز","Printed flyers for Al Morshedy Marts.":"فلايرز مطبوعة لمرشدي ماركتس.","Abu Hamdan Menu":"أبو حمدان – منيو","Abu Hamdan":"أبو حمدان","Menu":"منيو","Menu designs for Abou Hamdan Coffee.":"تصاميم منيو لقهوة أبو حمدان.","More about me": "المزيد عنّي",
+  "Ahmed Magdy": "أحمد مجدي",
+  "Tools I use": "الأدوات التي أستخدمها",
+  "Vision": "الرؤية",
+  "Goals": "الأهداف",
+  "Hover over a tool, or tap it, to light it up.": "مرّر الماوس على أي أداة، أو اضغط عليها، لتضيء.",
+  "About me": "من أنا",
+  "I’m Ahmed Magdy, born in 1999 and raised in Cairo, Egypt. Growing up in one of the city’s humble neighborhoods, I developed an early passion for photography and the art of creating visuals that tell stories, evoke emotions, and leave a lasting impression.": "أنا أحمد مجدي، من مواليد 1999، من القاهرة. نشأت في أحد أحيائها البسيطة، ومن صغري كان عندي شغف بالتصوير وتكوين المشاهد اللي بتحكي قصص، وتنقل مشاعر ومعاني بتفضل عالقة في الذاكرة.",
+  "Over time, I realized that photography was about much more than capturing a beautiful scene or creating an impactful image. It opened my eyes to the power of visual storytelling — the ability to communicate a message, convey meaning, and create a genuine emotional connection. That realization introduced me to a much bigger world: design.": "ومع الوقت، اكتشفت إن التصوير أكبر بكتير من مجرد تكوين مشهد شكله حلو أو صورة مؤثرة. بدأت أشوف الصورة كوسيلة لنقل رسالة، وصناعة معنى، وترك أثر حقيقي. ومن هنا اتفتح قدامي عالم أكبر، وهو عالم التصميم.",
+  "To me, design has never been just about beautiful visuals, carefully arranged typography, or a well-balanced color palette. It’s a form of art with a real purpose. It’s about communicating ideas, connecting with people on an emotional level, and influencing decisions that can genuinely make their lives easier and better.": "بالنسبة لي، التصميم عمره ما كان مجرد صورة حلوة، أو شوية ألوان وكلام مترتب بشكل جذاب؛ هو فن حقيقي، بنستخدمه علشان نوصل أفكار، نلمس مشاعر الناس، ونساعدهم ياخدوا قرارات ممكن تغيّر في حياتهم، وتخليها أسهل وأفضل.",
+  "This passion eventually led me to pursue a degree in Mass Communication, specializing in Radio and Television, where I began exploring visual media from a deeper perspective and understanding its power to connect with audiences.": "الشغف ده كان واحد من أهم الأسباب اللي وجهتني لدراسة الإعلام، وتحديدًا تخصص الإذاعة والتليفزيون، وهناك بدأت رحلتي في اكتشاف الصورة بشكل أعمق، وفهم تأثيرها وقدرتها على التواصل مع الناس.",
+  "Throughout my professional journey, I’ve had the opportunity to work with a wide range of brands across different industries and scales. Each experience has brought new challenges, valuable lessons, and perspectives that have shaped both my professional approach and the person I’ve become.": "على مدار رحلتي المهنية، اشتغلت مع براندات كتير، في مجالات وصناعات مختلفة وعلى مستويات متعددة. كل تجربة كانت فرصة أتعلم حاجة جديدة، وأكتسب خبرات ساهمت في تشكيل شخصيتي وتطوير رؤيتي المهنية والعملية.",
+  "I’m here to help you connect with people, tell your story in a way that truly matters, and create something they’ll remember.": "أنا هنا علشان أساعدك توصل للناس، تحكي قصتك بالطريقة الصح، وتسيب أثر يخليهم يفتكروك دايمًا.",
+  "Creating designs that go beyond the visual to leave a real impact and meaning.": "خلق تصاميم تتجاوز الجانب الجمالي لتترك أثرًا ومعنى حقيقيًا.",
+  "Giving design a role in building meaningful human connections between a brand and its audience.": "أن يكون للتصميم دور في بناء روابط إنسانية مؤثرة بين البراند والجمهور.",
+  "Helping brands deliver their messages and connect with their audience visually.": "مساعدة البراندات على إيصال رسائلها والتواصل مع جمهورها بصريًا.",
+  "Turning ideas into powerful visual experiences that help people make better decisions.": "تحويل الأفكار إلى تجارب بصرية مؤثرة تساعد الناس على اتخاذ قرارات أفضل.",
+  "Crafting creative solutions that combine visual impact with real purpose.": "ابتكار حلول إبداعية تجمع بين التأثير البصري والهدف الحقيقي.",
+  "Like what you see?": "أعجبك ما رأيت؟",
  "Main": "القائمة الرئيسية",
  "MEGZ, back to top": "MEGZ، العودة للأعلى",
  "Social media and Ads: view projects": "السوشيال ميديا والإعلانات: عرض المشاريع",
@@ -211,7 +229,7 @@
   /* Videos: newest first. t = index of the thumbnail in IMGS, id = Vimeo video id */
   var VIDS=[{n:'Mr Eslam Radwan AD',id:'1252900432',u:'https://vimeo.com/1252900432',l:'Vimeo',t:14}];
   /* For YouTube or Drive, add src:'<embed url>' to the entry (and change u and l); otherwise the Vimeo player is used. */
-  var vview=$('#vview'),vlist=$('#vlist'),mos2=$('#mos2');
+  var vview=$('#vview'),vlist=$('#vlist'),mos2=$('#mos2'),aview=$('#aview');
   VIDS.slice(0,3).forEach(function(v){
     var f=d.createElement('figure'),im=d.createElement('img'),c=d.createElement('figcaption');
     im.alt='';im.src=IMGS[v.t];c.textContent=v.n;f.appendChild(im);f.appendChild(c);mos2.appendChild(f);
@@ -273,7 +291,7 @@
     if(bk){bk.textContent=!prev?'← Back to home':(v===pview&&prev===oview?'← Back to projects':'← Back');tr(bk);}
     v.classList.remove('nt');v.style.zIndex=++z;v.scrollTop=0;v.classList.add('open');
     root.classList.add('lock');stack.push(v);quietUntil=performance.now()+1000;
-    try{history.pushState({d:stack.length},'');}catch(x){noHist=true;}
+    try{history.pushState({d:stack.length},'',v===aview?'#about-me':undefined);}catch(x){noHist=true;}
     setTimeout(function(){if(stack[stack.length-1]===v&&bk)bk.focus({preventScroll:true});},750);
     if(v===pview)setTimeout(armGrid,450);
   }
@@ -293,6 +311,19 @@
   function goBack(){if(!stack.length)return;if(noHist)closeTo(stack.length-1,true);else{ownBack=true;setTimeout(function(){ownBack=false;},700);history.back();}}
   function closeAll(){if(!stack.length)return;if(noHist)closeTo(0,true);else{ownBack=true;setTimeout(function(){ownBack=false;},700);history.go(-stack.length);}}
   window.addEventListener('popstate',function(e){var anim=ownBack;ownBack=false;closeTo((e.state&&e.state.d)||0,anim);});
+  [].forEach.call(d.querySelectorAll('a[href="#about-me"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openV(aview);});});
+  /* tools: lit on hover (CSS); on touch screens a tap lights one tool at a time */
+  var toolEls=[].slice.call(d.querySelectorAll('.tool'));
+  toolEls.forEach(function(t){
+    t.addEventListener('pointerup',function(e){
+      if(e.pointerType==='mouse')return;
+      var was=t.classList.contains('on');
+      toolEls.forEach(function(o){o.classList.remove('on');});
+      if(!was)t.classList.add('on');
+      e.stopPropagation();
+    });
+  });
+  aview.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'&&!e.target.closest('.tool'))toolEls.forEach(function(o){o.classList.remove('on');});});
   [].forEach.call(d.querySelectorAll('a[href="#start"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openV(fview);});});
   [].forEach.call(d.querySelectorAll('.back'),function(b){b.addEventListener('click',goBack);});
   $('#back2').addEventListener('click',closeAll);
@@ -456,17 +487,16 @@
   heads.forEach(function(h){io.observe(h);});
 
   /* ---------- switch language ---------- */
-  var langBtn=$('#lang');
+  var langBtns=[].slice.call(d.querySelectorAll('.lang'));
   function applyLang(l){
     lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
     try{localStorage.setItem('megz-lang',l);}catch(x){}
-    langBtn.textContent=l==='ar'?'EN':'عربي';
-    langBtn.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+    langBtns.forEach(function(b){b.textContent=l==='ar'?'EN':'عربي';b.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');});
     d.title=l==='ar'?AR_TITLE:EN_TITLE;
     buildCountries();
     tr(d.body);
     [].forEach.call(d.querySelectorAll('[aria-label],[placeholder]'),function(e){
-      if(e===langBtn)return;
+      if(e.classList.contains('lang'))return;
       ['aria-label','placeholder'].forEach(function(a){
         var v=e.getAttribute(a);if(v==null)return;var k='_en_'+a;
         if(e[k]===undefined)e[k]=v;var o=tx(e[k]);e.setAttribute(a,o!=null?o:e[k]);
@@ -477,8 +507,9 @@
     go(cur);
     window.dispatchEvent(new Event('scroll'));
   }
-  langBtn.addEventListener('click',function(){applyLang(lang==='ar'?'en':'ar');});
+  langBtns.forEach(function(b){b.addEventListener('click',function(){applyLang(lang==='ar'?'en':'ar');});});
   if(lang==='ar')applyLang('ar');
+  if(location.hash==='#about-me'){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}openV(aview);}
 
   if(reduce)return;
 

@@ -34,3 +34,8 @@ The button in the header switches the whole site between English (left-to-right)
 - Each project has its own folder in `img/projects/<project-name>/`. The `thumb.webp` is only the cover (home slide + project list); it is not one of the project's pages.
 - Social media & Ads and Printing & Packaging projects go in `PROJ` (set `cat:'social'` or `cat:'print'`), newest first. Production videos go in `VIDS`.
 - Near-square designs (1:1, 4:5, 3:4) show two per row; wide or tall designs get a full row, automatically.
+
+## About page
+- Opens from "More about me" (home About section) and directly at `yourdomain.com/#about-me`.
+- The tools are in `index.html` (`<button class="tool" …>`): each has its brand colour in `--c` and `--cg` (the same colour as r,g,b). Logos are in `img/tools/`.
+- Vision and Goals are plain lists in the same file; their Arabic is in the `AR` object in `js/main.js`.
