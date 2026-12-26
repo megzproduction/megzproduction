@@ -489,12 +489,14 @@
   new IntersectionObserver(function(es){wg.classList.toggle('paused',!es[0].isIntersecting);},{threshold:.2}).observe(wg);
 
   /* client logos: the list is doubled so the loop has no gap */
-  var CLIENTS=[['Mabani Al-Watan','mabani'],['Amore','amore'],['El Zenouki','el-zenouki'],['Lava','lava'],['Neoflam','neoflam'],['Pyrex','pyrex'],['Nouval','nouval'],['Top Chef','topchef'],['Al Morshedy Marts','al-morshedy'],['Cookin Aboud','cookin'],['Master','master'],['Zinox','zinox'],['Vileda','vileda'],['Aloha','aloha'],['MF Supplements','mf-supplements'],['Cardoo','cardo'],['WIS Marketing','wis']];
+  /* name, file, width and gap-after, measured on the approved reference strip (so every logo keeps its size and spacing) */
+  var CLIENTS=[['Mabani Al-Watan','mabani',435,36],['Amore','amore',168,47],['El Zenouki','el-zenouki',174,47],['Lava','lava',210,54],['Neoflam','neoflam',260,48],['Pyrex','pyrex',240,30],['Nouval','nouval',284,31],['Top Chef','topchef',239,42],['Al Morshedy Marts','al-morshedy',339,67],['Cookin Aboud','cookin',200,63],['Master','master',316,43],['Zinox','zinox',319,36],['Vileda','vileda',194,27],['Aloha','aloha',336,34],['MF Supplements','mf-supplements',469,34],['Cardoo','cardo',205,30],['WIS Marketing','wis',136,42]];
   var clTrack=$('#cltrack');
   [0,1].forEach(function(k){
     CLIENTS.forEach(function(c){
       var box=d.createElement('div'),im=d.createElement('img');
-      box.className='cl';im.src='img/clients/'+c[1]+'.webp';im.alt=k?'':c[0];im.decoding='async';
+      box.className='cl';box.style.setProperty('--w',c[2]);box.style.setProperty('--g',c[3]);
+      im.src='img/clients/'+c[1]+'.webp';im.alt=k?'':c[0];im.decoding='async';
       if(k)box.setAttribute('aria-hidden','true');
       box.appendChild(im);clTrack.appendChild(box);
     });
