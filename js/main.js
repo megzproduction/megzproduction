@@ -103,6 +103,7 @@
   "Helping brands deliver their messages and connect with their audience visually.": "مساعدة البراندات على إيصال رسائلها والتواصل مع جمهورها بصريًا.",
   "Turning ideas into powerful visual experiences that help people make better decisions.": "تحويل الأفكار إلى تجارب بصرية مؤثرة تساعد الناس على اتخاذ قرارات أفضل.",
   "Crafting creative solutions that combine visual impact with real purpose.": "ابتكار حلول إبداعية تجمع بين التأثير البصري والهدف الحقيقي.",
+  "Our Clients": "عملاؤنا",
   "Like what you see?": "أعجبك ما رأيت؟",
  "Main": "القائمة الرئيسية",
  "MEGZ, back to top": "MEGZ، العودة للأعلى",
@@ -486,6 +487,18 @@
   wg.addEventListener('mouseenter',function(){wg.classList.add('paused');});
   wg.addEventListener('mouseleave',function(){wg.classList.remove('paused');});
   new IntersectionObserver(function(es){wg.classList.toggle('paused',!es[0].isIntersecting);},{threshold:.2}).observe(wg);
+
+  /* client logos: the list is doubled so the loop has no gap */
+  var CLIENTS=[['Mabani Al-Watan','mabani'],['Amore','amore'],['El Zenouki','el-zenouki'],['Lava','lava'],['Neoflam','neoflam'],['Pyrex','pyrex'],['Nouval','nouval'],['Top Chef','topchef'],['Al Morshedy Marts','al-morshedy'],['Cookin Aboud','cookin'],['Master','master'],['Zinox','zinox'],['Vileda','vileda'],['Aloha','aloha'],['MF Supplements','mf-supplements'],['Cardoo','cardo'],['WIS Marketing','wis']];
+  var clTrack=$('#cltrack');
+  [0,1].forEach(function(k){
+    CLIENTS.forEach(function(c){
+      var box=d.createElement('div'),im=d.createElement('img');
+      box.className='cl';im.src='img/clients/'+c[1]+'.webp';im.alt=k?'':c[0];im.decoding='async';
+      if(k)box.setAttribute('aria-hidden','true');
+      box.appendChild(im);clTrack.appendChild(box);
+    });
+  });
 
   /* split About into words */
   var words=[],aboutP=$('.about p'),aboutEN=aboutP.innerHTML;
